@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "wksOgEI1gCVISiRft3ibL"
+uri = "file://artifacts/braxon-india/public/macropad-3x3.png"
+type = "image"
+title = "3x3 macropad on dark desk"
+
+[[generated]]
+id = "G_V02HS4uaP3nQzLkjr94"
+uri = "file://artifacts/braxon-india/public/macropad-3x4.png"
+type = "image"
+title = "3x4 macropad angled view"
+
+[[generated]]
+id = "9_n3T8GpXeMv4KBdDMR6Y"
+uri = "file://artifacts/braxon-india/public/macropad-lifestyle.png"
+type = "image"
+title = "Macropad with laptop"
