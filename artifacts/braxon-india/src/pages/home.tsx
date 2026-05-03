@@ -431,7 +431,7 @@ export default function Home() {
             </h2>
             <p className="text-lg text-zinc-400 mb-10 leading-relaxed">
               Join professionals across India who have already rewired their
-              workflow. Every purchase ships within 48 hours.
+              workflow. Browse our collection and reach out — we'll take it from there.
             </p>
             <Link href="/products">
               <Button

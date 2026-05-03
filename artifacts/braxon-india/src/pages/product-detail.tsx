@@ -23,7 +23,6 @@ export default function ProductDetail() {
   const queryClient = useQueryClient();
   
   const [quantity, setQuantity] = useState(1);
-  const [selectedImage, setSelectedImage] = useState(0);
 
   const { data: product, isLoading: isProductLoading } = useGetProduct(productId, {
     query: { enabled: !!productId }
@@ -118,8 +117,6 @@ export default function ProductDetail() {
     );
   }
 
-  const allImages = [product.imageUrl, ...(product.imageUrls || [])].filter(Boolean);
-
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Breadcrumbs */}
@@ -132,36 +129,32 @@ export default function ProductDetail() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-24">
-        {/* Gallery */}
+        {/* Gallery — placeholder until client provides images */}
         <div className="space-y-6">
-          <div className="aspect-square relative rounded-2xl overflow-hidden bg-secondary/30 border border-border">
+          <div className="aspect-square relative rounded-2xl overflow-hidden bg-secondary/30 border border-border flex flex-col items-center justify-center gap-5 p-8">
             {product.isFeatured && (
               <Badge className="absolute top-4 left-4 z-10 bg-primary text-primary-foreground px-3 py-1">
                 Featured
               </Badge>
             )}
-            <img 
-              src={allImages[selectedImage] || "/macropad-3x3.png"} 
-              alt={product.name}
-              className="w-full h-full object-cover"
-            />
-          </div>
-          
-          {allImages.length > 1 && (
-            <div className="flex gap-4 overflow-x-auto pb-2">
-              {allImages.map((img, idx) => (
-                <button 
-                  key={idx}
-                  onClick={() => setSelectedImage(idx)}
-                  className={`relative aspect-square w-24 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
-                    selectedImage === idx ? 'border-primary' : 'border-transparent opacity-70 hover:opacity-100'
-                  }`}
+            {/* Key grid placeholder */}
+            <div
+              className="grid gap-2.5"
+              style={{ gridTemplateColumns: `repeat(3, 1fr)` }}
+            >
+              {Array.from({ length: product.size === "3x4" ? 12 : 9 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="rounded-lg bg-zinc-700/50 border border-zinc-600/30 aspect-square w-14 flex items-center justify-center"
                 >
-                  <img src={img} alt={`${product.name} view ${idx + 1}`} className="w-full h-full object-cover bg-secondary/30" />
-                </button>
+                  <div className="w-2.5 h-2.5 rounded-full bg-primary/35" />
+                </div>
               ))}
             </div>
-          )}
+            <p className="text-xs text-muted-foreground italic font-mono tracking-wide">
+              {product.size} · {product.keyCount} programmable keys · product image coming soon
+            </p>
+          </div>
         </div>
 
         {/* Product Info */}
