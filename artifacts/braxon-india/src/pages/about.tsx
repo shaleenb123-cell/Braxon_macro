@@ -1,80 +1,181 @@
-import { Cpu, ShieldCheck, Zap, Factory } from "lucide-react";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { Cpu, Zap, PlugZap, ChevronRight } from "lucide-react";
+
+function FadeUp({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      initial={{ opacity: 0, y: 32 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export default function About() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative py-24 overflow-hidden border-b border-border">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
+
+      {/* Hero */}
+      <section className="relative py-28 overflow-hidden border-b border-border bg-[#05070f]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_center,_rgba(59,130,246,0.1)_0%,transparent_65%)]" />
         <div className="container relative mx-auto px-4 max-w-4xl text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-            Engineered for <br/>
-            <span className="text-primary">Hyper-Productivity.</span>
-          </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Braxon India was founded on a simple premise: professionals spend 8-12 hours a day at their computers. Their tools should be extraordinary.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-xs font-bold tracking-[0.25em] uppercase text-primary mb-5"
+          >
+            About Braxon India
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight"
+          >
+            Built for professionals who refuse to accept slow.
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.22 }}
+            className="text-xl text-zinc-400 leading-relaxed"
+          >
+            Braxon India was founded on a single observation: talented people spend
+            enormous portions of their day on repetitive, mindless keystrokes. Their
+            tools should eliminate those entirely.
+          </motion.p>
         </div>
       </section>
 
-      {/* Story Section */}
+      {/* Origin story */}
       <section className="py-24 container mx-auto px-4 max-w-5xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold text-foreground">The Origin</h2>
+          <FadeUp className="space-y-6">
+            <h2 className="text-3xl font-extrabold text-foreground">Why we built this</h2>
             <p className="text-muted-foreground leading-relaxed">
-              We were frustrated. We saw brilliant software engineers, video editors, and financial analysts wasting thousands of keystrokes daily on repetitive tasks. They were using 100-key keyboards to do the same 5 actions over and over.
+              We watched engineers, designers, and analysts — smart people solving hard
+              problems — burning time on the same five keyboard shortcuts, hour after hour.
+              The problem was not effort. It was tooling.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Mainstream brands built macropads that felt cheap, looked like plastic toys, and relied on bloated, resource-heavy software. We wanted something that looked at home next to a premium laptop, felt like a precision instrument, and ran on open-source firmware.
+              Most macropads available in India were cheap imports with proprietary bloatware,
+              unreliable switches, and no warranty support. We wanted something different:
+              a programmable pad built to last, powered by open-source firmware, and backed
+              by a company that answers the phone.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              So we built Braxon. Proudly designed and assembled in India.
+              So we built Braxon. Designed and assembled in India. Shipped with care.
             </p>
-          </div>
-          <div className="aspect-square rounded-2xl bg-secondary/30 border border-border p-8 flex items-center justify-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-20 mix-blend-overlay"></div>
-            <div className="text-center relative z-10">
-              <Factory className="h-16 w-16 text-primary mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-foreground">Made in India</h3>
-              <p className="text-muted-foreground mt-2 font-mono text-sm">Machined. Assembled. Tested.</p>
+          </FadeUp>
+
+          <FadeUp delay={0.15}>
+            <div className="rounded-2xl border border-border bg-secondary/30 p-10 space-y-6">
+              {[
+                { label: "Founded", value: "2024, India" },
+                { label: "Layouts available", value: "3×3 · 3×4" },
+                { label: "Field tested with", value: "boAt (consumer electronics)" },
+                { label: "Efficiency gain recorded", value: "+20% over 30 days" },
+                { label: "Firmware", value: "QMK / VIA (open-source)" },
+                { label: "Warranty", value: "1 Year comprehensive" },
+              ].map((row) => (
+                <div key={row.label} className="flex justify-between items-center gap-4 border-b border-border pb-4 last:border-0 last:pb-0">
+                  <span className="text-sm text-muted-foreground">{row.label}</span>
+                  <span className="text-sm font-bold text-foreground text-right">{row.value}</span>
+                </div>
+              ))}
             </div>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* Philosophy */}
+      <section className="py-24 bg-secondary/30 border-t border-border">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <FadeUp className="text-center mb-16">
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-3">How we think</p>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground">Our design principles</h2>
+          </FadeUp>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: <PlugZap className="h-10 w-10 text-primary" />,
+                title: "Plug and Play, Always",
+                body: "Your macros live on the device's onboard memory — not in a cloud account, not in a background app. Plug a Braxon pad into any machine on the planet and your layout is instantly there, exactly as you left it.",
+              },
+              {
+                icon: <Cpu className="h-10 w-10 text-primary" />,
+                title: "Open Firmware",
+                body: "Every Braxon pad ships with QMK firmware and full VIA compatibility. You are never locked into our software. Remap, reflash, and reconfigure as many times as you like — forever.",
+              },
+              {
+                icon: <Zap className="h-10 w-10 text-primary" />,
+                title: "Mechanical Tactility",
+                body: "Physical feedback builds muscle memory. We use quality mechanical switches with hot-swap sockets so you can tune the feel precisely — linear, tactile, or clicky — without soldering.",
+              },
+            ].map((card, i) => (
+              <FadeUp key={i} delay={0.1 + i * 0.1}>
+                <div className="bg-card p-8 rounded-2xl border border-border h-full hover:border-primary/30 transition-colors">
+                  <div className="mb-6">{card.icon}</div>
+                  <h3 className="text-xl font-bold text-foreground mb-3">{card.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{card.body}</p>
+                </div>
+              </FadeUp>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Philosophy Section */}
-      <section className="py-24 bg-secondary/30 border-t border-border">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-3xl font-bold text-foreground mb-16 text-center">Our Engineering Philosophy</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-card p-8 rounded-2xl border border-border">
-              <ShieldCheck className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-bold text-foreground mb-3">No Plastic Allowed</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                A tool that lives on your desk should have gravity. Every Braxon case is CNC machined from solid blocks of aerospace-grade aluminum. It won't slide around, and it will outlast the computer you plug it into.
+      {/* Proof section */}
+      <section className="py-24 bg-background border-t border-border">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <FadeUp>
+            <div className="rounded-2xl bg-primary/5 border border-primary/20 p-10 md:p-14 text-center">
+              <p className="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-4">Field Study</p>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-6 leading-tight">
+                30 days. 10 units. One result.
+              </h2>
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto">
+                We deployed 10 Braxon macropads to employees at boAt, one of India's
+                most recognizable consumer electronics companies. After a structured
+                30-day measurement period, participants reported an average{" "}
+                <strong className="text-foreground">20% improvement in daily task efficiency</strong>,
+                with 9 out of 10 saying they wouldn't go back.
               </p>
+              <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+                {[
+                  "Structured 30-day survey",
+                  "Measured daily task completion",
+                  "Cross-functional roles",
+                  "Self-reported + observed metrics",
+                ].map((point) => (
+                  <span key={point} className="flex items-center gap-2">
+                    <ChevronRight className="h-4 w-4 text-primary" />
+                    {point}
+                  </span>
+                ))}
+              </div>
             </div>
-            
-            <div className="bg-card p-8 rounded-2xl border border-border">
-              <Cpu className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-bold text-foreground mb-3">Open Firmware</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                We use QMK and VIA. Your macros are saved directly to the device's onboard memory. No background apps eating up your RAM, no cloud accounts required just to bind a key. Plug it into any PC or Mac, and your layout is instantly there.
-              </p>
-            </div>
-            
-            <div className="bg-card p-8 rounded-2xl border border-border">
-              <Zap className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-bold text-foreground mb-3">Mechanical Tactility</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                We use premium mechanical switches and hot-swap sockets. The physical feedback of a high-quality switch builds muscle memory faster. When you execute a macro, you should feel it engage.
-              </p>
-            </div>
-          </div>
+          </FadeUp>
         </div>
       </section>
+
     </div>
   );
 }
