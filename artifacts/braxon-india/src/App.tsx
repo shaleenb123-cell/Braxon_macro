@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { MainLayout } from "@/components/layout/main-layout";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import Home from "@/pages/home";
 import Products from "@/pages/products";
 import ProductDetail from "@/pages/product-detail";
@@ -35,16 +36,19 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const clerkAppearance = {
   cssLayerName: "clerk",
   variables: {
-    colorPrimary: "hsl(220 90% 50%)", 
-    colorBackground: "hsl(220 10% 6%)", 
-    colorInputBackground: "hsl(220 10% 10%)",
-    colorInputText: "hsl(0 0% 95%)",
-    fontFamily: "'Space Mono', 'Inter', sans-serif",
-    borderRadius: "0.25rem",
+    colorPrimary: "hsl(220 90% 56%)",
+    colorBackground: "hsl(220 13% 13%)",
+    colorInputBackground: "hsl(220 13% 18%)",
+    colorInputText: "hsl(0 0% 98%)",
+    colorText: "hsl(0 0% 98%)",
+    colorTextSecondary: "hsl(0 0% 75%)",
+    colorNeutral: "hsl(0 0% 98%)",
+    fontFamily: "'Inter', sans-serif",
+    borderRadius: "0.5rem",
   },
   elements: {
-    card: "border border-[hsl(220,10%,12%)] shadow-2xl",
-    footer: "hidden", 
+    card: "border border-white/10 shadow-2xl",
+    footer: "hidden",
   }
 };
 
@@ -101,6 +105,7 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <WouterRouter base={basePath}>
+            <ScrollToTop />
             <Router />
           </WouterRouter>
           <Toaster />

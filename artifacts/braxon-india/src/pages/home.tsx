@@ -133,7 +133,6 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.72 }}
                 className="mt-12 flex items-center gap-6 text-xs text-zinc-500 font-medium"
               >
-                <span className="flex items-center gap-1.5"><Award className="h-3.5 w-3.5 text-primary" />QMK / VIA</span>
                 <span className="flex items-center gap-1.5"><Award className="h-3.5 w-3.5 text-primary" />Hot-swap</span>
                 <span className="flex items-center gap-1.5"><Award className="h-3.5 w-3.5 text-primary" />USB-C</span>
                 <span className="flex items-center gap-1.5"><Award className="h-3.5 w-3.5 text-primary" />1-yr Warranty</span>
@@ -221,7 +220,7 @@ export default function Home() {
           </FadeUp>
           <FadeUp delay={0.1}>
             <h2 className="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-6">
-              We gave 10 Braxon pads to employees of{" "}
+              We put Braxon pads in the hands of employees at{" "}
               <span className="text-primary">boAt</span> — one of India's
               largest consumer electronics brands.
             </h2>
