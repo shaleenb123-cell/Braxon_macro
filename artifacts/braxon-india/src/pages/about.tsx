@@ -188,12 +188,13 @@ export default function About() {
             <div className="rounded-2xl bg-primary/5 border border-primary/20 p-10 md:p-14 text-center">
               <p className="text-xs font-bold tracking-[0.2em] uppercase text-primary mb-4">Field Study</p>
               <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-6 leading-tight">
-                30 days. 10 units. One result.
+                30 days. Real professionals. One result.
               </h2>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto">
-                We deployed 10 Braxon macropads to employees at boAt, one of India's
-                most recognizable consumer electronics companies. After a structured
-                30-day measurement period, participants reported an average{" "}
+                We placed Braxon macropads with employees at boAt, one of India's
+                most recognizable consumer electronics companies. Over a structured
+                30-day measurement period, participants tracked daily task completion,
+                shortcut usage, and focus levels — reporting an average{" "}
                 <strong className="text-foreground">20% improvement in daily task efficiency</strong>,
                 with 9 out of 10 saying they would not go back to their old setup.
               </p>
@@ -227,7 +228,7 @@ export default function About() {
             <div className="rounded-2xl border border-border bg-card p-8 md:p-10 text-center max-w-lg mx-auto">
               <p className="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground mb-3">A product of</p>
               <h3 className="text-2xl font-extrabold text-foreground mb-6">Aprajita</h3>
-              <div className="flex justify-center gap-8 flex-wrap">
+              <div className="flex justify-center gap-8 flex-wrap mb-8">
                 {[
                   { name: "Shaleen" },
                   { name: "Devansh" },
@@ -240,6 +241,13 @@ export default function About() {
                   </div>
                 ))}
               </div>
+              <a
+                href="mailto:XXXXX@gmail.com"
+                className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors font-medium"
+              >
+                <Mail className="h-4 w-4" />
+                XXXXX@gmail.com
+              </a>
             </div>
           </FadeUp>
         </div>
